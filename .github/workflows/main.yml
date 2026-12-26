@@ -1,0 +1,28 @@
+name: Build Felix Menu SO
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25c
+
+      - name: Build libfelix.so
+        run: |
+          $NDK_ROOT/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk
+
+      - name: Upload libfelix.so Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Felix-Menu-SF2-SO
+          path: libs/
